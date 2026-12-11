@@ -28,11 +28,11 @@ Assert::false(equals(null, new stdClass()));
 Assert::true(equals(new DateTime('2017-03-24 11:11:11'), new DateTime('2017-03-24 11:11:11')));
 Assert::false(equals(new DateTime('2017-03-24 11:11:11'), new DateTimeImmutable('2017-03-24 11:11:11')));
 
-class HashableYes implements Ds\Hashable {
+class HashableYes implements Ds\Key {
 	public function equals($other): bool {return TRUE;}
 	public function hash(): string {throw new LogicException('Not implemented');}
 }
-class HashableNo implements Ds\Hashable {
+class HashableNo implements Ds\Key {
 	public function equals($other): bool {return FALSE;}
 	public function hash(): string {throw new LogicException('Not implemented');} // always return something different
 }

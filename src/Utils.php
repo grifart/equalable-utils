@@ -3,6 +3,7 @@
 namespace Interop\EqualableUtils;
 
 use Ds\Hashable;
+use Ds\Key;
 
 final class Utils {
 
@@ -31,7 +32,7 @@ final class Utils {
 				return false;
 			}
 
-			if ($left instanceof Hashable) {
+			if ($left instanceof Hashable || $left instanceof Key) {
 				return $left->equals($right);
 			}
 
@@ -46,7 +47,7 @@ final class Utils {
 
 			foreach (['equals', 'is', 'isEqualTo'] as $methodName) {
 				if (method_exists($left, $methodName)) {
-					return $left->$methodName($right); // @phpstan-ignore return.type
+					return $left->$methodName($right); // @phpstan-ignore-line
 				}
 			}
 

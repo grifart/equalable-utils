@@ -12,17 +12,17 @@ stages:
     paths:
       - vendor/
 
-install.php82:
-  extends: .install
-  image: grifart/php8.2-with-all-modules-and-various-tools
-
-install.php83:
-  extends: .install
-  image: grifart/php8.3-with-all-modules-and-various-tools
-
 install.php84:
   extends: .install
   image: grifart/php8.4-with-all-modules-and-various-tools
+
+install.php85:
+  extends: .install
+  image: grifart/php8.5-with-all-modules-and-various-tools
+
+install.php86:
+  extends: .install
+  image: grifart/php8.6-with-all-modules-and-various-tools
 
 .test:
   stage: test
@@ -30,24 +30,24 @@ install.php84:
   script:
     - vendor/bin/tester -c tests/php-unix.ini tests
 
-test.php82:
-  extends: .test
-  image: grifart/php8.2-with-all-modules-and-various-tools
-  dependencies: [ install.php82 ]
-
-test.php83:
-  extends: .test
-  image: grifart/php8.3-with-all-modules-and-various-tools
-  dependencies: [ install.php83 ]
-
 test.php84:
   extends: .test
   image: grifart/php8.4-with-all-modules-and-various-tools
   dependencies: [ install.php84 ]
 
+test.php85:
+  extends: .test
+  image: grifart/php8.5-with-all-modules-and-various-tools
+  dependencies: [ install.php85 ]
+
+test.php86:
+  extends: .test
+  image: grifart/php8.6-with-all-modules-and-various-tools
+  dependencies: [ install.php86 ]
+
 phpstan:
   stage: test
-  image: grifart/php8.4-with-all-modules-and-various-tools
-  dependencies: [ install.php84 ]
+  image: grifart/php8.6-with-all-modules-and-various-tools
+  dependencies: [ install.php86 ]
   script:
     - vendor/bin/phpstan analyze --ansi --no-progress --no-interaction --level max src tests
