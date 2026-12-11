@@ -5,12 +5,12 @@
 	"license": "MIT",
 	"require": {
 		"php": "^8.4",
-		"ext-ds": "^1.0",
+		"ext-ds": "^1.0||^2.0",
 		"grifart/comparable-polyfill": "^1.0"
 	},
 	"require-dev": {
 		"nette/tester": "^2.0.0",
-		"php-ds/php-ds": "^1.0",
+		"php-ds/php-ds": "^2.0",
 		"phpstan/phpstan": "^2.0"
 	},
 	"repositories": [
